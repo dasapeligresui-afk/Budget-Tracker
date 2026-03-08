@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Budget Tracker</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4b7bec">
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+display:flex;
+justify-content:center;
+padding:20px;
+}
+
+.container{
+background:white;
+width:350px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 15px rgb(58, 56, 56);
+}
+
+.balance{
+background:#ffffff;
+color:rgb(0, 0, 0);
+padding:13px;
+border-radius:8px;
+text-align:center;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin-top:8px;
+}
+
+.history{
+margin-top:15px;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+padding:8px;
+border-bottom:1px solid #000000;
+}
+
+.income{color:rgb(0, 0, 0)}
+.expense{color:rgb(255, 0, 0)}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="balance">
+<h3>Total Balance</h3>
+<h1 id="balance">₱0</h1>
+</div>
+
+<h3>Add Transaction</h3>
+
+<input id="desc" placeholder="Description">
+
+<input id="amount" type="number" placeholder="Amount">
+
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<button onclick="addTransaction()">Add</button>
+
+<div class="history">
+<h3>History</h3>
+<div id="history"></div>
+</div>
+
+</div>
+
+<script src="budget.js"></script>
+
+<script>
+
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("service-worker.js");
+});
+}
+
+</script>
+
+</body>
+</html>
